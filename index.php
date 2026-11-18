@@ -5,25 +5,51 @@ require __DIR__ . '/config/db.php';
 
 $mensaje = ''; $tipo_mensaje = '';
 $bd_ok = false; $servicios = []; $registros = [];
+const MAX_OBSERVACION = 100;
+$largo = function ($t) { return function_exists('mb_strlen') ? mb_strlen($t, 'UTF-8') : strlen($t); };
 
 try {
     $bd = conectar_bd();
     $bd_ok = true;
-
-    // Funcionalidad dinamica: guardar un registro de monitoreo
-    if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['accion'] ?? '') === 'guardar_registro') {
-        $sql = 'INSERT INTO registros_monitoreo (cpu, ram, disco, carga, observacion) VALUES (?, ?, ?, ?, ?)';
-        $bd->prepare($sql)->execute([leer_cpu(), leer_ram(), leer_disco(), leer_carga(), $_POST['observacion'] ?? '']);
-        header('Location: ?guardado=1#base-datos');
-        exit;
-    }
-    $servicios = $bd->query('SELECT nombre, descripcion, puerto, estado FROM servicios ORDER BY id')->fetchAll();
-    $registros = $bd->query('SELECT id, fecha, cpu, ram, disco, carga, observacion FROM registros_monitoreo ORDER BY id DESC LIMIT 10')->fetchAll();
-} catch (Exception $ex) {
-    $mensaje = 'Error de base de datos.';
+} catch (PDOException $ex) {
+    $mensaje = 'No se pudo conectar a MariaDB (pice_db). Verifique el servicio mariadb y las credenciales de config/db.php.';
     $tipo_mensaje = 'error';
 }
-if (isset($_GET['guardado'])) { $mensaje = 'Registro de monitoreo guardado en MariaDB.'; $tipo_mensaje = 'ok'; }
+
+// Funcionalidad dinamica: guardar un registro de monitoreo (MEJORA: validacion y mensajes claros)
+if ($bd_ok && $_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['accion'] ?? '') === 'guardar_registro') {
+    $observacion = trim($_POST['observacion'] ?? '');
+    if ($observacion === '') {
+        $mensaje = 'No se guardó: la observación es obligatoria.';
+        $tipo_mensaje = 'error';
+    } elseif ($largo($observacion) > MAX_OBSERVACION) {
+        $mensaje = 'No se guardó: la observación tiene ' . $largo($observacion) . ' caracteres y el máximo es ' . MAX_OBSERVACION . '.';
+        $tipo_mensaje = 'error';
+    } else {
+        try {
+            $sql = 'INSERT INTO registros_monitoreo (cpu, ram, disco, carga, observacion) VALUES (?, ?, ?, ?, ?)';
+            $bd->prepare($sql)->execute([leer_cpu(), leer_ram(), leer_disco(), leer_carga(), $observacion]);
+            header('Location: index.php?guardado=1#base-datos');
+            exit;
+        } catch (PDOException $ex) {
+            $mensaje = 'MariaDB rechazó el registro: ' . $ex->getMessage();
+            $tipo_mensaje = 'error';
+        }
+    }
+} elseif (isset($_GET['guardado'])) {
+    $mensaje = 'Registro de monitoreo guardado en MariaDB.';
+    $tipo_mensaje = 'ok';
+}
+
+if ($bd_ok) {
+    try {
+        $servicios = $bd->query('SELECT nombre, descripcion, puerto, estado FROM servicios ORDER BY id')->fetchAll();
+        $registros = $bd->query('SELECT id, fecha, cpu, ram, disco, carga, observacion FROM registros_monitoreo ORDER BY id DESC LIMIT 10')->fetchAll();
+    } catch (PDOException $ex) {
+        $mensaje = 'Error al consultar las tablas de pice_db: ' . $ex->getMessage();
+        $tipo_mensaje = 'error';
+    }
+}
 
 $cpu = leer_cpu(); $ram = leer_ram(); $disco = leer_disco(); $carga = leer_carga();
 $git = info_git(__DIR__);
@@ -129,9 +155,9 @@ $ip = $_SERVER['SERVER_ADDR'] ?? 'N/D';
       <span class="insignia <?= $bd_ok ? 'verde' : 'roja' ?>"><?= $bd_ok ? 'CONECTADO' : 'SIN CONEXIÓN' ?></span>
     </div>
     <?php if ($mensaje): ?><p class="mensaje <?= $tipo_mensaje ?>"><?= e($mensaje) ?></p><?php endif; ?>
-    <form method="post" action="#base-datos" class="formulario">
+    <form method="post" action="index.php#base-datos" class="formulario">
       <input type="hidden" name="accion" value="guardar_registro">
-      <input type="text" name="observacion" placeholder="Observación del registro (ej. Prueba de carga)">
+      <input type="text" name="observacion" value="<?= e($_POST['observacion'] ?? '') ?>" placeholder="Observación del registro (máx. 100 caracteres)">
       <button type="submit">Guardar registro de monitoreo</button>
     </form>
     <h3>Últimos registros de la tabla registros_monitoreo</h3>
