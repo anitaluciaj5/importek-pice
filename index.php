@@ -9,6 +9,7 @@
 <body>
 <header>
   <h1>Plataforma de Comunicaciones Empresariales</h1>
+  <p>Infraestructura y Servicios de Telecomunicaciones</p>
   <p>Centro de Operaciones</p>
 </header>
 <main class="contenedor">
