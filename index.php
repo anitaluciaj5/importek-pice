@@ -21,6 +21,14 @@
   <section class="tarjeta"><h2>IoT</h2><p>Sensores y telemetria</p><span class="pendiente">Proximamente</span></section>
   <section class="tarjeta"><h2>Telefonia IP</h2><p>Asterisk</p><span class="pendiente">Proximamente</span></section>
   <section class="tarjeta"><h2>Control de versiones</h2><p>Git</p><span class="activo">Activo</span></section>
+  <section class="tarjeta">
+    <h2>Datos del servidor</h2>
+    <?php date_default_timezone_set('America/Guayaquil'); ?>
+    <p>Host: <strong><?php echo gethostname(); ?></strong></p>
+    <p>IP: <strong><?php echo $_SERVER['SERVER_ADDR']; ?></strong></p>
+    <p>Fecha y hora: <strong><?php echo date('d/m/Y H:i:s'); ?></strong></p>
+    <a class="boton" href="/">Volver a WordPress</a>
+  </section>
 </main>
 <footer><p>Laboratorio de Comunicaciones Avanzadas</p></footer>
 </body>
