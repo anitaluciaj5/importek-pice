@@ -1,0 +1,4 @@
+# Impide descargar el repositorio Git, la configuracion y el SQL desde el navegador
+RedirectMatch 404 /\.git
+RedirectMatch 404 /config/
+RedirectMatch 404 /sql/
