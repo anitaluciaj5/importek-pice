@@ -1,0 +1,37 @@
+:root { --noche:#0b1f3a; --naranja:#ff6b1a; --verde:#16a34a; --ambar:#d97706; --rojo:#dc2626; --suave:#64748b; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #f3f5f9; color: #0f172a; }
+.hero { background: radial-gradient(circle at top right, #1d4b8f, var(--noche)); color: #fff; padding: 22px 6vw 30px; }
+.barra { display: flex; justify-content: space-between; align-items: center; }
+.marca { display: flex; gap: 12px; align-items: center; }
+.marca strong { display: block; font-size: 20px; } .marca small { color: #b9c8de; }
+.logo { width: 44px; height: 44px; border-radius: 11px; background: var(--naranja); display: grid; place-items: center; font-weight: 800; }
+.carrito-btn { color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,.4); padding: 9px 16px; border-radius: 22px; font-weight: 700; }
+.carrito-btn span { background: var(--naranja); border-radius: 12px; padding: 1px 8px; margin-left: 4px; }
+h1 { font-size: clamp(26px, 4vw, 40px); margin: 30px 0 6px; }
+.hero p { color: #d2dcea; margin: 0 0 18px; }
+.buscador input { width: min(560px, 100%); padding: 13px 18px; border-radius: 26px; border: 0; font-size: 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.chips button { background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.25); border-radius: 20px; padding: 7px 14px; cursor: pointer; font-weight: 600; }
+.chips button.activa { background: var(--naranja); border-color: var(--naranja); }
+main { padding: 22px 6vw; }
+.estado { color: var(--suave); }
+.grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
+.tarjeta { background: #fff; border-radius: 16px; padding: 18px; box-shadow: 0 2px 10px rgba(11,31,58,.07); display: flex; flex-direction: column; gap: 6px; }
+.icono { font-size: 34px; }
+.cat { color: var(--naranja); font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+.tarjeta h3 { margin: 0; font-size: 17px; }
+.tarjeta small { color: var(--suave); }
+.precio { font-size: 24px; font-weight: 800; margin-top: auto; }
+.disp { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 12px; align-self: flex-start; }
+.disp.si { background: #dcfce7; color: #15803d; } .disp.pocas { background: #fef3c7; color: #92400e; } .disp.no { background: #fee2e2; color: #b91c1c; }
+.boton, .tarjeta button { background: var(--noche); color: #fff; border: 0; border-radius: 10px; padding: 10px; font-weight: 700; cursor: pointer; text-align: center; text-decoration: none; display: block; }
+.tarjeta button:disabled { background: #cbd5e1; cursor: not-allowed; }
+.panel { position: fixed; top: 0; right: 0; width: min(380px, 100%); height: 100vh; background: #fff; box-shadow: -6px 0 30px rgba(0,0,0,.2); padding: 20px; overflow-y: auto; transition: transform .25s; }
+.panel.oculto { transform: translateX(110%); }
+.panel-cab { display: flex; justify-content: space-between; align-items: center; }
+.panel-cab button { background: none; border: 0; font-size: 28px; cursor: pointer; }
+#lista-pedido { list-style: none; padding: 0; } #lista-pedido li { display: flex; justify-content: space-between; gap: 8px; padding: 10px 0; border-bottom: 1px solid #e2e8f0; }
+#lista-pedido button { background: none; border: 0; color: var(--rojo); cursor: pointer; }
+.panel .boton { background: var(--naranja); }
+.nota, footer { color: var(--suave); font-size: 12px; } footer { text-align: center; padding: 20px; }

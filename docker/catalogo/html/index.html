@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo | IMPORTEK Store</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header class="hero">
+  <div class="barra">
+    <div class="marca"><span class="logo">IK</span><div><strong>IMPORTEK Store</strong><small>Tecnología del mundo, en tus manos</small></div></div>
+    <a class="carrito-btn" href="#" id="ver-carrito">&#128722; Pedido <span id="contador">0</span></a>
+  </div>
+  <h1>Catálogo de tecnología importada</h1>
+  <p>Celulares, accesorios y gadgets originales con garantía. Disponibilidad actualizada desde nuestra bodega.</p>
+  <div class="buscador">
+    <input id="buscar" type="search" placeholder="Buscar iPhone, Galaxy, audífonos, drones…">
+  </div>
+  <nav id="categorias" class="chips"></nav>
+</header>
+<main>
+  <p class="estado" id="estado">Cargando catálogo…</p>
+  <section id="productos" class="grilla"></section>
+</main>
+<aside id="panel" class="panel oculto">
+  <div class="panel-cab"><h2>Tu pedido</h2><button id="cerrar">&times;</button></div>
+  <ul id="lista-pedido"></ul>
+  <p class="total">Total referencial: <strong id="total">$0.00</strong></p>
+  <a id="enviar" class="boton" target="_blank" rel="noopener">Solicitar cotización por correo</a>
+  <p class="nota">Un asesor de ventas confirmará disponibilidad y forma de pago.</p>
+</aside>
+<footer>IMPORTEK Store · Ambato, Ecuador · Catálogo servido desde un contenedor Docker · <span id="generado"></span></footer>
+<script src="app.js"></script>
+</body>
+</html>

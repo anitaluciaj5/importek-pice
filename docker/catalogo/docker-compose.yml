@@ -1,0 +1,11 @@
+# docker/catalogo/docker-compose.yml - Servicio de catalogo publico (puerto 8080)
+services:
+  catalogo:
+    build: .
+    image: importek/catalogo:1.0
+    container_name: importek-catalogo
+    ports:
+      - "8080:80"
+    volumes:
+      - /srv/importek/catalogo:/usr/share/nginx/html/datos:ro,z
+    restart: unless-stopped
