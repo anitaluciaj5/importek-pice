@@ -1,0 +1,12 @@
+[Unit]
+Description=IMPORTEK: permite el trafico del puente br0 (centrales Issabel) a traves del firewall de Docker
+After=docker.service
+PartOf=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh -c 'iptables -C DOCKER-USER -i br0 -o br0 -j ACCEPT 2>/dev/null || iptables -I DOCKER-USER -i br0 -o br0 -j ACCEPT'
+
+[Install]
+WantedBy=docker.service
