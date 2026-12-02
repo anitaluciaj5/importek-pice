@@ -1,0 +1,47 @@
+<div class="ik">
+<section class="hero">
+  <span class="tag">CONTACTO</span>
+  <h1>Hablemos de la tecnología que necesitas</h1>
+  <p>Escríbenos y un asesor te responderá el mismo día. Tu mensaje llega directamente al Portal PICE de nuestro equipo.</p>
+</section>
+<section class="sec-b" id="formulario">
+  <div class="grid" style="grid-template-columns:2fr 1fr;align-items:start">
+    <div class="card">
+      <div class="aviso ok" id="aviso-ok">¡Gracias! Tu mensaje fue registrado. Te contactaremos pronto.</div>
+      <div class="aviso mal" id="aviso-mal">No pudimos enviar tu mensaje. Revisa los datos e inténtalo de nuevo.</div>
+      <form method="post" action="/portal/api/contacto.php">
+        <input type="hidden" name="volver" value="{{RUTA_CONTACTO}}">
+        <div class="oculto" aria-hidden="true"><label>Sitio web<input name="sitio_web" tabindex="-1" autocomplete="off"></label></div>
+        <div class="dos">
+          <div><label for="c-nombre">Nombre completo *</label><input id="c-nombre" name="nombre" required minlength="3" maxlength="80"></div>
+          <div><label for="c-correo">Correo electrónico *</label><input id="c-correo" type="email" name="correo" required maxlength="120"></div>
+        </div>
+        <div class="dos">
+          <div><label for="c-tel">Teléfono</label><input id="c-tel" name="telefono" maxlength="20" pattern="[0-9+ ]{7,20}" placeholder="0991234567"></div>
+          <div><label for="c-int">Me interesa *</label><select id="c-int" name="interes" required>
+            <option>Celulares</option><option>Accesorios</option><option>Gadgets</option><option>Venta corporativa</option>
+            <option value="Soporte y garantia">Soporte y garantía</option><option value="Importacion bajo pedido">Importación bajo pedido</option></select></div>
+        </div>
+        <label for="c-msj">Mensaje *</label><textarea id="c-msj" name="mensaje" rows="5" required minlength="10" maxlength="1000" placeholder="Ej.: Quiero cotizar 5 Samsung Galaxy A55 para mi empresa."></textarea>
+        <p style="margin-top:16px"><button class="btn" type="submit" style="border:0;cursor:pointer;font-size:16px">Enviar mensaje</button></p>
+      </form>
+    </div>
+    <div class="card">
+      <h3>Atención directa</h3>
+      <p>☎️ <b>Ventas:</b> extensión 1001<br>🛠️ <b>Soporte:</b> extensión 2001<br>📦 <b>Bodega:</b> extensión 2002</p>
+      <p style="margin-top:12px">✉️ ventas@importek.local</p>
+      <p style="margin-top:12px">📍 Ambato, Tungurahua – Ecuador</p>
+      <p style="margin-top:12px">🕘 Lunes a sábado, 09:00 a 19:00</p>
+    </div>
+  </div>
+</section>
+</div>
+<script>
+(function () {
+  var r = new URLSearchParams(location.search).get('contacto');
+  if (!r) return;
+  var ok = document.getElementById('aviso-ok'), mal = document.getElementById('aviso-mal');
+  if (r === 'ok') { ok.style.display = 'block'; }
+  else { mal.textContent = r === 'limite' ? 'Has enviado varios mensajes seguidos. Intenta de nuevo en unos minutos.' : (r === 'invalido' ? 'Revisa los datos: nombre (3+ letras), correo válido y mensaje de al menos 10 caracteres.' : mal.textContent); mal.style.display = 'block'; }
+})();
+</script>

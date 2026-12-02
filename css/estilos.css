@@ -38,6 +38,7 @@ h2.seccion { margin: 26px 0 12px; font-size: 21px; border-left: 5px solid var(--
 .barra i { display: block; height: 100%; background: var(--azul); transition: width .6s; }
 .fila-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
 .fila-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 18px; }
+.fila-3.cuatro { grid-template-columns: repeat(4, 1fr); }
 .panel { margin-bottom: 0; }
 .titulo-panel { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
 .titulo-panel h2 { margin: 0; }
@@ -85,5 +86,5 @@ footer { text-align: center; color: #94a3b8; font-size: 12px; padding: 26px 0 6p
 .caja-login h1 { font-size: 24px; } .caja-login p { margin: 0; color: var(--suave); } .caja-login label { text-align: left; }
 .caja-login button { background: var(--naranja); padding: 12px; font-size: 15px; }
 .volver-sitio { font-size: 13px; text-decoration: none; }
-@media (max-width: 1100px) { .fila-2, .fila-3 { grid-template-columns: 1fr; } .formulario-producto, .formulario-movimiento { grid-template-columns: 1fr; } .ancho { grid-column: auto; } }
+@media (max-width: 1100px) { .fila-2, .fila-3, .fila-3.cuatro { grid-template-columns: 1fr; } .formulario-producto, .formulario-movimiento { grid-template-columns: 1fr; } .ancho { grid-column: auto; } }
 @media (max-width: 800px) { .lateral { display: none; } .contenido { margin-left: 0; width: 100%; padding: 16px; } }

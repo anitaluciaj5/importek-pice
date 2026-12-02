@@ -23,6 +23,7 @@ $alertas = $bd->query('SELECT p.sku, p.nombre, m.nombre AS marca, p.stock, p.sto
 $movs = $bd->query('SELECT mv.fecha, mv.tipo, mv.cantidad, mv.usuario, p.nombre
         FROM movimientos mv JOIN productos p ON p.id = mv.producto_id ORDER BY mv.id DESC LIMIT 5')->fetchAll();
 $ext = (int)$bd->query('SELECT COUNT(*) FROM extensiones')->fetchColumn();
+$msj_nuevos = (int)$bd->query("SELECT COUNT(*) FROM mensajes_contacto WHERE estado = 'nuevo'")->fetchColumn();
 
 $servicios = estado_servicios($bd);
 $activos = count(array_filter($servicios, fn($s) => $s['activo']));
@@ -108,7 +109,8 @@ encabezado('Centro de operaciones', 'dashboard');
   </div>
 </section>
 
-<section class="fila-3">
+<section class="fila-3 cuatro">
+  <div class="panel"><h2>Mensajes del sitio web</h2><p class="grande"><?= $msj_nuevos ?> sin atender</p><p>Solicitudes recibidas desde el formulario de Contacto de WordPress.</p><a class="boton chico" href="mensajes.php">Ver mensajes</a></div>
   <div class="panel"><h2>Telefonía IP</h2><p class="grande"><?= $ext ?> extensiones</p><p>Centrales Matriz (1xxx) y Sucursal-Bodega (2xxx) enlazadas por troncal SIP.</p><a class="boton chico" href="telefonia.php">Directorio corporativo</a></div>
   <div class="panel"><h2>Aplicación de inventario</h2><p class="grande"><?= (int)$kpi['skus'] ?> productos</p><p>Registro, consulta, edición, eliminación y movimientos de stock en MariaDB.</p><a class="boton chico" href="inventario.php">Abrir inventario</a></div>
   <div class="panel"><h2>Control de versiones</h2><p class="grande"><?= e($git['rama']) ?> · <?= e($git['commit']) ?></p><p><?= e($git['ultimo']) ?></p><p><small><?= (int)$git['total'] ?> commits registrados</small></p></div>

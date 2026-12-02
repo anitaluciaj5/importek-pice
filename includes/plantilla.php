@@ -6,6 +6,7 @@ function encabezado(string $titulo, string $activo): void {
         'dashboard'  => ['index.php', '&#9638;', 'Dashboard'],
         'inventario' => ['inventario.php', '&#128230;', 'Inventario'],
         'movimiento' => ['movimiento.php', '&#8645;', 'Movimientos'],
+        'mensajes'   => ['mensajes.php', '&#9993;', 'Mensajes'],
         'telefonia'  => ['telefonia.php', '&#9742;', 'Telefonía IP'],
     ];
     ?>
